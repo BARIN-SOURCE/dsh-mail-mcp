@@ -1,0 +1,10 @@
+- insert:
+    - id: mcp-mail
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: mail
+        transport: stdio
+        command: uvx
+        args: ['--from', 'git+https://github.com/BARIN-SOURCE/dsh-mail-mcp', 'mail-mcp']
+        env:
+          MAIL_ALLOW_SEND: '0'

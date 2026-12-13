@@ -1,0 +1,6 @@
+{
+  "name": "dsh-mail-mcp",
+  "version": "0.1.0",
+  "files": ["cordis.patch.yml"],
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}
