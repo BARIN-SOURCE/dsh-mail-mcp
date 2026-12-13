@@ -1,6 +1,20 @@
 {
   "name": "dsh-mail-mcp",
-  "version": "0.1.0",
-  "files": ["cordis.patch.yml"],
-  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+  "version": "0.2.0",
+  "description": "Почта (IMAP/SMTP) для DeepSeek Harness через MCP",
+  "type": "module",
+  "main": "index.js",
+  "files": ["index.js", "server.js", "cordis.patch.yml"],
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.20.0",
+    "@napi-rs/keyring": "^1.1.0",
+    "imapflow": "^1.0.0",
+    "mailparser": "^3.7.0",
+    "nodemailer": "^7.0.0",
+    "zod": "^3.25.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-mcp-client": "*"
+  }
 }

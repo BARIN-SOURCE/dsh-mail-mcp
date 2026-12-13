@@ -1,17 +1,25 @@
 # dsh-mail-mcp
 
-MCP-сервер почты (IMAP/SMTP) для DeepSeek Harness.
-
-Нужны [uv](https://docs.astral.sh/uv/) и git. 
+Почта (IMAP/SMTP) для агента в DeepSeek Harness.
 
 ## Установка
 
     dsh plugin --profile web add github:BARIN-SOURCE/dsh-mail-mcp
 
-## Привязка ящика (в терминале, пароль приложения)
+Перезапустите `dsh web`. Нужны Node.js 24.9+, pnpm и git.
 
-    uvx --from git+https://github.com/BARIN-SOURCE/dsh-mail-mcp mail-mcp link
+## Привязка ящика
 
-## Отправка писем
+Напишите агенту: «привяжи почту name@gmail.com». Он даст локальную ссылку: откройте её и введите пароль приложения. Пароль не попадает в чат.
 
-По умолчанию выключена. Чтобы включить, задайте `MAIL_ALLOW_SEND: '1'` в конфиге сервера `mcp-mail`.
+Пароль хранится в системном хранилище (Windows, macOS) или в `~/.dsh-mail-mcp/accounts.json` с правами 0600 (Linux).
+
+## Инструменты
+
+link_mailbox, unlink_mailbox, list_accounts, list_folders, search_mail, read_mail, mark_read, send_mail
+
+## Ограничения
+
+- Отправка включается галочкой при привязке.
+- Outlook/Hotmail требуют OAuth и не поддерживаются.
+- Ссылка привязки открывается только на том компьютере, где запущен харнесс.
